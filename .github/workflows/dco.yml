@@ -2,7 +2,9 @@ name: dco
 
 # Every commit in the pull request (merge commits included) must carry a Signed-off-by trailer
 # whose name and email match the commit author. No author is exempt, Dependabot included: its
-# commits must pass on their own sign-off line.
+# commits must pass on their own sign-off line. The one allowance: for the author
+# `dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>` the line GitHub really writes,
+# `Signed-off-by: dependabot[bot] <support@github.com>`, is also accepted. Everything else is exact.
 
 on:
   pull_request:
@@ -36,7 +38,15 @@ jobs:
             name=$(git show -s --format='%an' "$sha")
             email=$(git show -s --format='%ae' "$sha")
             want="Signed-off-by: ${name} <${email}>"
-            if ! git show -s --format='%B' "$sha" | grep -qxF -- "$want"; then
+            msg=$(git show -s --format='%B' "$sha")
+            ok=0
+            if printf '%s\n' "$msg" | grep -qxF -- "$want"; then ok=1; fi
+            if [ "$ok" -eq 0 ] && [ "$name" = 'dependabot[bot]' ] \
+              && [ "$email" = '49699333+dependabot[bot]@users.noreply.github.com' ] \
+              && printf '%s\n' "$msg" | grep -qxF -- 'Signed-off-by: dependabot[bot] <support@github.com>'; then
+              ok=1
+            fi
+            if [ "$ok" -eq 0 ]; then
               echo "::error::${sha:0:12} lacks '${want}'"
               fail=1
             fi
