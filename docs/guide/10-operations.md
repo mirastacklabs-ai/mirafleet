@@ -1483,9 +1483,10 @@ For **opencode** (`integrations/opencode/`): copy `commands/*.md` to `.opencode/
 }
 ```
 
-The shape of this entry follows opencode's documentation as read on 13 Nov 2026; it has not been
-tried against a real opencode, and an older release may expect another shape (the opencode README
-lists what to try).
+This entry was tested with opencode 1.19.6 on 29 Nov 2026 (`opencode mcp list` shows `mirafleet
+connected`, the tools appear as `mirafleet_list_fleets` and so on, and the commands appear). opencode
+starts the server in the directory you launched it from, so `-project-dir .` means that directory.
+The opencode README lists what was and was not tested.
 
 For **any other** harness (`integrations/generic/`): a JSON like
 `{"mcpServers":{"mirafleet":{"command":"mirafleet","args":["mcp","-project-dir","."]}}}`, with an

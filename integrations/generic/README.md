@@ -7,7 +7,7 @@
 Put `mirafleet` on `PATH` by any channel in the [main README](../../README.md#install):
 Homebrew, `install.sh` (macOS, Linux), `install.ps1` (Windows), a release archive or `go install`.
 If the harness cannot rely on `PATH`, launch it through npm instead: command `npx`, args
-`["-y", "@mirastacklabs/mirafleet@0.6.0", "mcp", "-project-dir", "."]` (on Windows, where the
+`["-y", "@mirastacklabs/mirafleet@0.6.2", "mcp", "-project-dir", "."]` (on Windows, where the
 harness starts servers without a shell, command `cmd` with args `["/c", "npx", ...]`). The npm
 package runs no install scripts and downloads nothing.
 

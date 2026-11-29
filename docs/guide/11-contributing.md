@@ -366,9 +366,9 @@ never emits `allow` (only `ask`), and why `TestM5NoHooks` runs the full flow wit
    "."]}` into the harness's MCP configuration (see `integrations/generic/README.md`) and run
    `list_fleets`. If that works, you may be done; many harnesses need nothing more.
 2. **Read the harness's documentation, and write down what you relied on.** The opencode README
-   has a "Docs relied on" list with dates and an "Unverified" paragraph. Copy that habit: harness
-   configuration formats change, and a reader needs to know what was checked against a real
-   program and what was only read.
+   has a "Docs relied on" list with dates and a "Tested with" section that also says what was not
+   tested. Copy that habit: harness configuration formats change, and a reader needs to know what
+   was checked against a real program and what was only read.
 3. **Create `integrations/<harness>/`** with a `README.md` (install, requirements: `mirafleet` on
    `PATH`, and the one-time `mirafleet mcp login`; what you lose without hooks; troubleshooting)
    and the configuration snippet or files.
